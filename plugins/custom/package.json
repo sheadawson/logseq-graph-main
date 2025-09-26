@@ -1,0 +1,11 @@
+{
+    "name": "custom",
+    "version": "0.1.0",
+    "description": "Custom Logseq plugin for personalised functionality",
+    "main": "index.html",
+    "author": "shea@livesource.co.nz",
+    "license": "MIT",
+    "logseq": {
+        "id": "_custom_plugin_001"
+    }
+}

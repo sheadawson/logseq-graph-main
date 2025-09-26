@@ -1,0 +1,257 @@
+# Chat: Logseq Task Organization & Properties Q&A
+
+date:: [[2025-09-25]]
+participants:: [[User]], [[Google AI]]
+tags:: #chat #transcript #logseq #task-management #properties #priorities
+type:: conversation
+- ## Summary
+- Extended Q&A session exploring Logseq's task prioritization system, custom commands, properties vs tags, and organizational strategies for managing information and tasks effectively
+- ## Key Points
+- **Priority Systems**:: Built-in [#A/B/C] vs custom tags - native support vs flexibility trade-offs
+- **Custom Commands & Templates**:: Static config.edn commands vs dynamic template capabilities
+- **Organization Methods**:: When to use tags, properties, or nested namespaces
+- **Task Workflows**:: TODO/DOING vs LATER/NOW states and combinations
+- **Data Structure**:: Block relationships and property limitations
+- ## Transcript
+- ### Turn 1
+- #### [[User]]
+- How do people annotate tasks with priority level in logseq?
+- #### [[Google AI]]
+- Use built-in tag system with [#A], [#B], and [#C]
+- Add via command menu: /A, /B, /C or manually type [#A]
+- Example: TODO [#A] Finalize the Logseq report
+- Power comes from queries to organize by priority
+- Can use custom tags for more levels (Eisenhower Matrix with #P1-P4)
+- ### Turn 2
+- #### [[User]]
+- Yeah ok so I guess what I am looking for is typed children? Can this be done?
+- #### [[Google AI]]
+- [Continues with detailed explanation about queries and custom priority systems]
+- ### Turn 3
+- #### [[User]]
+- Any disadvantage to using custom priority tags over the default ones?
+- #### [[Google AI]]
+- Loss of built-in functionality:
+	- No native sort order
+	- No automatic query integration
+	- No quick command (/A, /B, /C)
+	- No visual distinction by default
+- Increased setup overhead:
+	- Requires custom queries
+	- Potential for inconsistencies
+	- Dependency on properties
+- When to use custom: For systems like Eisenhower Matrix or greater specificity
+- ### Turn 4
+- #### [[User]]
+- Hmm.. I do like the eisenhower matrix. Does adding D help for non-urgent non-important? Or does D not really exist?
+- #### [[Google AI]]
+- [#D] provides no special treatment in Logseq
+- Functionally same as any other custom tag
+- Manual entry required (no /D command)
+- Requires custom queries to recognize
+- Standard tag behavior - creates linked page
+- For "Eliminate" quadrant, consider not displaying in main queries
+- ### Turn 5
+- #### [[User]]
+- All I'd have to type is #d right? That's two keystrokes. Is that actually better then /d enter?
+- #### [[Google AI]]
+- Keystroke count is misleading - it's about features not speed
+- /A command offers:
+	- Immediate command palette
+	- Built-in sorting and queries
+	- Future-proofing with block properties
+	- No-friction flow
+- #d approach lacks:
+	- No special styling
+	- Pollutes tag space
+	- Inconsistent data structure
+- ### Turn 6
+- #### [[User]]
+- I mean, #D
+- #### [[Google AI]]
+- Core distinction is functionality, not keystrokes
+- #D creates standard page reference
+- /A creates priority:: A block property
+- Properties integrate with Logseq's database features
+- Better to use descriptive tags like #eliminate or #not-important
+- ### Turn 7
+- #### [[User]]
+- What does #D produce vs /D enter? As in the actual data
+- #### [[Google AI]]
+- Custom #D tag produces: `- TODO Task to delete [[D]]` or `#D`
+- Built-in /A command produces:
+  ```
+  - TODO Task with high priority
+    priority:: A
+  ```
+- Difference: tag vs dedicated block property
+- Properties enable native sorting and ecosystem integration
+- ### Turn 8
+- #### [[User]]
+- Is it possible to create custom commands for example /D enter > priority:: D
+- #### [[Google AI]]
+- Yes! Edit config.edn file:
+  ```clojure
+  :commands [
+    ["/D", "priority:: D"]
+  ]
+  ```
+- Save and reload Logseq
+- Type /D to insert priority:: D
+- Alternative: Use Power Tags plugin for visual approach
+- ### Turn 9
+- #### [[User]]
+- Why does the example command for Review have no slash prefix but /D does?
+- #### [[Google AI]]
+- Command name doesn't require / prefix in definition
+- First string is trigger, second is output
+- / is just convention for accessing command menu
+- Both ["Review", "TODO: [[Code Review]]"] and ["D", "priority:: D"] work
+- Type /review or /d to trigger either
+- ### Turn 10
+- #### [[User]]
+- This is real confusing. So it doesn't really matter if you put / in the command or not?
+- #### [[Google AI]]
+- Correct - / prefix in config.edn doesn't matter
+- / key opens command menu in Logseq
+- Command name is just what appears in menu
+- Examples:
+	- ["D", "priority:: D"] → type /d to trigger
+	- ["/D", "priority:: D"] → also type /d to trigger
+- Better to define without slash for clarity
+- ### Turn 11
+- #### [[User]]
+- Can commands have args? Like I might want to have a "type" property on a block. I would type /type {painpoint}
+- #### [[Google AI]]
+- config.edn commands don't support arguments
+- They're static text snippets only
+- Solution: Use templates for dynamic input
+- Create template with `<% %>` for cursor placement
+- Command can trigger template:
+  ```clojure
+  ["type", "{{template type-template}}"]
+  ```
+- ### Turn 12
+- #### [[User]]
+- Where does the LATER/NOW etc fit with tasks TODO/DOING
+- #### [[Google AI]]
+- Standard workflow: TODO → DOING → DONE
+- Alternative workflow: LATER → NOW → DONE
+- LATER: Future unspecified time (like TODO but more passive)
+- NOW: Immediate attention (like DOING but more urgent)
+- Can combine both workflows project by project
+- Logseq cycles NOW → LATER → DONE by default
+- ### Turn 13
+- #### [[User]]
+- Can all 3 of TODO LATER A,B,C be combined
+- #### [[Google AI]]
+- Yes! Task status and priority are separate:
+	- Task status = block marker (TODO, LATER, etc.)
+	- Priority = block property ([#A], [#B], [#C])
+- Examples:
+	- TODO [#A] Finalize quarterly report
+	- LATER [#B] Brainstorm new project
+	- DOING [#A] Write introduction
+- Powerful for queries filtering by both status and priority
+- ### Turn 14
+- #### [[User]]
+- When I type /D, it adds the priority:: D inline, rather than where it should be (underneath / inside)
+- #### [[Google AI]]
+- config.edn commands insert plain text inline
+- Can't control cursor position or formatting
+- Solution: Use template for proper formatting
+  ```markdown
+  - template:: priority-D
+    priority:: D
+  ```
+- Command triggers template: ["D", "{{template priority-D}}"]
+- ### Turn 15
+- #### [[User]]
+- So there's quite a few different ways to organise information in logseq. Currently I'm in my daily note recording learning and pain points. How to catalog?
+- #### [[Google AI]]
+- **Tags with hierarchy**: Simple, visual
+	- #painpoint/logseq, #learning/logseq
+	- Creates automatic pages and hierarchy
+- **Properties**: Structured, powerful queries
+	- type:: painpoint, topic:: logseq
+	- Better for sophisticated filtering
+- **Power Tags plugin**: Automates property creation
+- Recommendation: Use templates with custom commands for consistency
+- ### Turn 16
+- #### [[User]]
+- What are good general rules of thumb for when tags should be used over properties?
+- #### [[Google AI]]
+- **Use tags when**:
+	- Quick visual labeling needed
+	- General broad concepts
+	- Informal status flags
+	- Visual hierarchy desired
+- **Use properties when**:
+	- Tag is key-value pair
+	- Structured metadata needed
+	- Powerful queries required
+	- Consistency is important
+- Properties = robust, tags = quick
+- ### Turn 17
+- #### [[User]]
+- When to use nested tags
+- #### [[Google AI]]
+- **Use nested tags for**:
+	- Hierarchical structures (#project/alpha/planning)
+	- Preventing ambiguity (#fruit/apple vs #company/apple)
+	- Visual overview in page hierarchy
+	- Filtering in queries
+- **Use properties instead for**:
+	- Key-value relationships
+	- Many-to-many relationships
+	- More flexible querying
+- ### Turn 18
+- #### [[User]]
+- Can you please summarise our conversation, with all the questions and proposed solutions
+- #### [[Google AI]]
+- [Provides comprehensive summary of all topics discussed]
+- ### Turn 19
+- #### [[User]]
+- Can a block be a property of another block? Somehow? Inline
+	- my block
+	  description:
+		- blah blah this is the description
+		- it is made of blocks
+- #### [[Google AI]]
+- No - properties expect single-line values or links
+- Parent-child relationship is the mechanism for nesting
+- Correct structure uses indentation:
+  ```markdown
+  - This is the parent block
+    - This is a child block, acting as description
+      - This is a nested child block
+  ```
+- Can add type:: property to label relationships
+- Alternatives: Block references or embed blocks
+- ## Key Learnings
+- ### Priority System Architecture
+- Built-in priorities create `priority:: A` block properties
+- Custom tags are just page references
+- /A command provides consistency and native integration
+- Custom /D command possible via config.edn
+- ### Commands vs Templates
+- config.edn commands = static text only
+- Templates enable dynamic input with placeholders
+- Commands can trigger templates for flexibility
+- Template syntax: `<% %>` for cursor placement
+- ### Organization Strategies
+- **Quick capture**: Tags (#painpoint)
+- **Structured data**: Properties (type:: painpoint)
+- **Visual hierarchy**: Nested tags (#painpoint/logseq)
+- **Best practice**: Combine approaches with templates
+- ### Data Structure
+- Properties = single-line values
+- Parent-child = native nesting mechanism
+- Block references = linking without nesting
+- Embed blocks = display without structure
+- ## Outcomes
+- TODO Create custom /D command in config.edn
+- TODO Set up templates for painpoint and learning capture
+- TODO Design query system for type and topic filtering
+- TODO Implement property-based organization with custom commands
+- TODO Consider Power Tags plugin for automation
